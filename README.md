@@ -1,72 +1,45 @@
 # Calculadora de Orçamento para Gráfica
 
-Programa com janela (Tkinter) que fiz para agilizar orçamentos de uma gráfica.
+Programa de terminal em Python que fiz para agilizar orçamentos de uma gráfica.
 
-Antes eu fazia as contas na mão e digitava a mensagem para o cliente toda vez. Com o programa eu escolho o produto, a quantidade e a margem de lucro, e ele calcula o preço e monta a mensagem pronta para mandar no WhatsApp.
+Antes eu fazia as contas na mão e digitava a mensagem para o cliente toda vez. Com o programa eu digito o nome do cliente, o lucro, o produto e a quantidade, e ele calcula o preço e monta a mensagem pronta para mandar no WhatsApp.
 
-Os preços que estão no código são só de exemplo.
+Os custos que estão no código são de exemplo, não são os preços reais dos fornecedores.
 
 ## Como rodar
 
-Precisa do Python 3. O Tkinter já vem com o Python no Windows.
+Precisa só do Python 3, sem nenhuma biblioteca extra.
 
 ```
-pip install -r requirements.txt
 python calculadora.py
 ```
 
-A biblioteca `pyperclip` é usada para copiar a mensagem. Se ela não estiver instalada, o programa usa a área de transferência do próprio Tkinter.
+## Produtos
 
-## Como usar
+- Cartões de visita (4x0 ou 4x4, até 1000 unidades)
+- Panfletos 14x10 cm (até 5000) e 20x14 cm (até 1000), 4x0 ou 4x4
+- Etiquetas de 2,5 cm, 4 cm e 5x3 cm (até 1000)
+- Talões em 1, 3 ou 5 blocos
 
-1. Digita o nome do cliente
-2. Escolhe o produto (cartão de visita, panfleto, etiqueta ou talão)
-3. Coloca a quantidade, a cor (4x0 é frente colorida, 4x4 é frente e verso) e o lucro em %
-4. Clica em Adicionar (ou vai dando Enter: ele passa para o próximo campo e, no último, adiciona o item)
-5. Repete para os outros itens
-6. Clica em Copiar Mensagem e cola no WhatsApp
+4x0 é impressão colorida só na frente e 4x4 é frente e verso.
 
-Embaixo da tabela aparece o total para o cliente, o custo e o lucro do pedido. Dá para remover um item selecionando ele na tabela.
+## Como o preço é calculado
 
-Exemplo da mensagem gerada (1.000 cartões 4x4 com 50% de lucro e 1 talão):
+Cada produto tem um custo por faixa de quantidade. O programa usa a faixa que cobre a quantidade pedida (por exemplo, 800 cartões usam o preço de 1000) e soma o lucro em porcentagem em cima do custo. O lucro pode ser digitado com ou sem o sinal de %.
+
+Se a quantidade ou o tamanho não estiverem na tabela, o programa avisa em vez de dar erro.
+
+## Exemplo
+
+800 cartões 4x4 com 50% de lucro:
 
 ```
 Perfeito, *Ana!*
 Dei uma olhada no que você pediu:
-
-Produto: Cartões de Visita
-Quantidade: 1000 unidades
-Detalhes: 4x4 | Couché 300g | Verniz total
-Valor: R$ 90,00
-
-Produto: Talão
-Quantidade: 1 bloco
-Detalhes: Papel sulfite 75g | 100 folhas por bloco
-Valor: R$ 20,00
-
-Total: R$ 110,00
-
-O que você achou? Quer ajustar alguma coisa ou já tá dentro do que você imaginava?
-```
-
-## Como o preço é calculado
-
-Cada produto tem uma tabela de preço por faixa de quantidade. O programa pega a primeira faixa que cobre a quantidade pedida (por exemplo, 300 cartões usam o preço de 500) e soma a porcentagem de lucro em cima do custo.
-
-O talão é vendido por blocos (1, 3 ou 5) e não tem lucro somado.
-
-Se algo estiver errado (quantidade acima da tabela, talão com 2 blocos, lucro negativo, letra no lugar de número), o programa mostra o motivo em vez de um erro genérico.
-
-## Organização do código
-
-| Arquivo | O que tem |
-|---|---|
-| `orcamento.py` | Tabela de preços e as contas (sem interface) |
-| `calculadora.py` | A janela em Tkinter |
-| `test_orcamento.py` | Testes das contas |
-
-Separei as contas da janela para conseguir testar os cálculos sozinhos. Para rodar os testes:
-
-```
-python -m unittest
+CARTÕES DE VISITA
+800 unidades
+Papel couché 300g com verniz total
+Prazo: 5 dias úteis após a aprovação
+O valor fica em R$ 90.00.
+*O que você achou? Quer ajustar alguma coisa ou já tá dentro do que você imaginava?*
 ```
